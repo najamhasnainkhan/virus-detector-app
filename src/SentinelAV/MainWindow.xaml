@@ -1,0 +1,61 @@
+<Window x:Class="SentinelAV.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SentinelAV — Malware Scanner" Height="620" Width="920"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Target picker -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+            <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="Cancel" Width="80"
+                    Margin="6,0,0,0" IsEnabled="False" Click="Cancel_Click"/>
+            <Button x:Name="ScanButton" DockPanel.Dock="Right" Content="Start Scan" Width="100"
+                    Margin="6,0,0,0" Click="Scan_Click"/>
+            <Button DockPanel.Dock="Right" Content="Browse…" Width="80"
+                    Margin="6,0,0,0" Click="Browse_Click"/>
+            <TextBox x:Name="TargetBox" VerticalContentAlignment="Center"/>
+        </DockPanel>
+
+        <!-- Status -->
+        <DockPanel Grid.Row="1" Margin="0,0,0,8">
+            <ProgressBar x:Name="Progress" DockPanel.Dock="Right" Width="160" Height="16"
+                         IsIndeterminate="False"/>
+            <TextBlock x:Name="StatusText" Text="Select a file or folder to scan."
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+
+        <!-- Results -->
+        <GroupBox Grid.Row="2" Header="Scan results">
+            <DataGrid x:Name="ResultsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="File" Binding="{Binding FilePath}" Width="3*"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                    <DataGridTextColumn Header="Threat / Detail" Binding="{Binding Detail}" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <TextBlock Grid.Row="3" Text="Scan history (double-click to load results)" Margin="0,10,0,4" FontWeight="Bold"/>
+
+        <!-- History -->
+        <DataGrid Grid.Row="4" x:Name="HistoryGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                  HeadersVisibility="Column" MouseDoubleClick="History_DoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Started" Binding="{Binding StartedUtc}" Width="*"/>
+                <DataGridTextColumn Header="Target" Binding="{Binding TargetPath}" Width="3*"/>
+                <DataGridTextColumn Header="Files" Binding="{Binding FilesScanned}" Width="Auto"/>
+                <DataGridTextColumn Header="Threats" Binding="{Binding ThreatsFound}" Width="Auto"/>
+                <DataGridTextColumn Header="Errors" Binding="{Binding Errors}" Width="Auto"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
