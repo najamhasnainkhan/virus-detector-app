@@ -1,0 +1,45 @@
+<Window x:Class="SentinelAV.RealTimeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SentinelAV — Real-Time Protection" Height="520" Width="820"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- On/off + status -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+            <Button x:Name="ToggleButton" DockPanel.Dock="Right" Width="150"
+                    Content="Enable Protection" Click="Toggle_Click"/>
+            <TextBlock x:Name="StateText" VerticalAlignment="Center" FontWeight="Bold"
+                       Text="Real-time protection is OFF."/>
+        </DockPanel>
+
+        <!-- Watched folders -->
+        <GroupBox Grid.Row="1" Header="Watched folders" Margin="0,0,0,8">
+            <DockPanel Margin="4">
+                <StackPanel DockPanel.Dock="Right" Margin="8,0,0,0">
+                    <Button Content="Add folder…" Width="110" Margin="0,0,0,6" Click="AddFolder_Click"/>
+                    <Button Content="Remove" Width="110" Click="RemoveFolder_Click"/>
+                </StackPanel>
+                <ListBox x:Name="FoldersList" Height="90"/>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Activity log -->
+        <GroupBox Grid.Row="2" Header="Activity">
+            <DataGrid x:Name="ActivityGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Time" Binding="{Binding Time, StringFormat=HH:mm:ss}" Width="Auto"/>
+                    <DataGridTextColumn Header="File" Binding="{Binding FilePath}" Width="3*"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                    <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</Window>

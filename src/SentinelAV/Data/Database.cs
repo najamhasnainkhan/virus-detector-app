@@ -40,6 +40,18 @@ public static class Database
                 Detail TEXT NOT NULL DEFAULT ''
             );
             CREATE INDEX IF NOT EXISTS IX_Findings_Session ON ScanFindings(SessionId);
+            CREATE TABLE IF NOT EXISTS QuarantineItems (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                OriginalPath TEXT NOT NULL,
+                StoredName TEXT NOT NULL UNIQUE,
+                ThreatName TEXT NOT NULL DEFAULT '',
+                SizeBytes INTEGER NOT NULL DEFAULT 0,
+                QuarantinedUtc TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS Settings (
+                Key TEXT PRIMARY KEY,
+                Value TEXT NOT NULL
+            );
             """;
         cmd.ExecuteNonQuery();
     }

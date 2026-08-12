@@ -25,6 +25,17 @@
 
         <!-- Status -->
         <DockPanel Grid.Row="1" Margin="0,0,0,8">
+            <Button x:Name="RealTimeWindowButton" DockPanel.Dock="Right" Content="Real-Time…"
+                    Width="90" Margin="8,0,0,0" Click="OpenRealTime_Click"/>
+            <Button x:Name="ScheduleWindowButton" DockPanel.Dock="Right" Content="Schedule…"
+                    Width="90" Margin="8,0,0,0" Click="OpenSchedule_Click"/>
+            <Button x:Name="HealthWindowButton" DockPanel.Dock="Right" Content="Health &amp; Firewall…"
+                    Width="130" Margin="8,0,0,0" Click="OpenHealth_Click"/>
+            <Button x:Name="QuarantineWindowButton" DockPanel.Dock="Right" Content="Quarantine…"
+                    Width="100" Margin="8,0,0,0" Click="OpenQuarantine_Click"/>
+            <CheckBox x:Name="AutoQuarantineBox" DockPanel.Dock="Right" Margin="8,0,0,0"
+                      VerticalAlignment="Center" Content="Auto-quarantine threats"
+                      Checked="AutoQuarantine_Changed" Unchecked="AutoQuarantine_Changed"/>
             <ProgressBar x:Name="Progress" DockPanel.Dock="Right" Width="160" Height="16"
                          IsIndeterminate="False"/>
             <TextBlock x:Name="StatusText" Text="Select a file or folder to scan."
@@ -40,6 +51,11 @@
                     <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
                     <DataGridTextColumn Header="Threat / Detail" Binding="{Binding Detail}" Width="2*"/>
                 </DataGrid.Columns>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Quarantine selected file(s)" Click="QuarantineSelected_Click"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
             </DataGrid>
         </GroupBox>
 
